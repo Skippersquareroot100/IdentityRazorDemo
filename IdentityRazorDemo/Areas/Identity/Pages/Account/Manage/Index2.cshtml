@@ -1,0 +1,58 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Profile";
+    ViewData["ActivePage"] = ManageNavPages.Index;
+}
+
+<h3>@ViewData["Title"]</h3>
+
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success mt-2">@TempData["Message"]</div>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <!-- Profile Form -->
+        <form id="profile-form" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <div class="form-floating mb-3">
+                <input asp-for="Username" class="form-control" placeholder="Please choose your username." disabled />
+                <label asp-for="Username" class="form-label"></label>
+            </div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.PhoneNumber" class="form-control" placeholder="Please enter your phone number." />
+                <label asp-for="Input.PhoneNumber" class="form-label"></label>
+                <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+            </div>
+            <button id="update-profile-button" type="submit" class="w-100 btn btn-lg btn-primary">Save</button>
+        </form>
+
+        <hr />
+
+        <!-- Add Product Form -->
+        <h3>Add Product</h3>
+        <form method="post" asp-page-handler="AddProduct">
+            <div class="form-floating mb-3">
+                <input asp-for="NewProduct.Name" class="form-control" placeholder="Product Name" />
+                <label asp-for="NewProduct.Name"></label>
+                <span asp-validation-for="NewProduct.Name" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="NewProduct.Price" class="form-control" placeholder="Price" />
+                <label asp-for="NewProduct.Price"></label>
+                <span asp-validation-for="NewProduct.Price" class="text-danger"></span>
+            </div>
+
+         
+            <button type="submit" class="btn btn-primary">Add Product</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

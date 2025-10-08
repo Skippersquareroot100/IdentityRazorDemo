@@ -1,0 +1,38 @@
+﻿@page
+@model IdentityRazorDemo.Areas.Identity.Pages.ProductModel
+@{
+    ViewData["Title"] = "Add Product";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<form method="post">
+    <div class="form-floating mb-3">
+        <input asp-for="NewProduct.Name" class="form-control" placeholder="Product Name" />
+        <label asp-for="NewProduct.Name"></label>
+        <span asp-validation-for="NewProduct.Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-floating mb-3">
+        <input asp-for="NewProduct.Price" class="form-control" placeholder="Price" />
+        <label asp-for="NewProduct.Price"></label>
+        <span asp-validation-for="NewProduct.Price" class="text-danger"></span>
+    </div>
+
+    <div class="form-floating mb-3">
+        <textarea asp-for="NewProduct.Quatity" class="form-control" placeholder="Description"></textarea>
+        <label asp-for="NewProduct.Quatity"></label>
+        <span asp-validation-for="NewProduct.Quatity" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Product</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
